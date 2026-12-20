@@ -1,7 +1,7 @@
 """今天不騎車：每日自動更新新聞（Claude Haiku 5.5 寫繁體中文摘要）。
 
 流程：抓免費 RSS → 挑最近 3 天的報導 → 抓原文前段 → 交給 Claude 挑選並寫摘要
-→ 改寫 site/index.html 的 const NEWS_AUTO=[…];
+→ 改寫 index.html 的 const NEWS_AUTO=[…];
 需要 GitHub Secret：ANTHROPIC_API_KEY。沒有設定或任何一步失敗時，保留舊新聞不動。
 """
 import datetime as dt
@@ -16,7 +16,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import List, Literal
 
-SITE = Path(__file__).resolve().parent.parent / "site" / "index.html"
+SITE = Path(__file__).resolve().parent / "index.html"   # 程式和網站檔案都放在專案最外層
 TPE = dt.timezone(dt.timedelta(hours=8))
 UA = "Mozilla/5.0 (compatible; nobiketoday-news/1.0; +https://nobiketoday.qbicle.com.tw)"
 MODEL = "claude-haiku-5-5"

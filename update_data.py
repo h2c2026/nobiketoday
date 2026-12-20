@@ -1,6 +1,6 @@
 """今天不騎車：每日自動更新行情資料。
 
-由 GitHub Actions 每天清晨執行。直接改寫 site/index.html 裡的資料常數：
+由 GitHub Actions 每天清晨執行。直接改寫 index.html 裡的資料常數：
   const DY=…;  const WCIR=…;  const S=…;  const USDX=…;
 每個資料來源各自獨立：某一個抓不到，只記錄錯誤，其他照常更新，舊資料保留不動。
 """
@@ -11,7 +11,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-SITE = Path(__file__).resolve().parent.parent / "site" / "index.html"
+SITE = Path(__file__).resolve().parent / "index.html"   # 程式和網站檔案都放在專案最外層
 TPE = dt.timezone(dt.timedelta(hours=8))
 UA = "Mozilla/5.0 (compatible; nobiketoday-data/1.0; +https://nobiketoday.qbicle.com.tw)"
 KEEP = 400          # 每個序列最多保留的點數（約一年半的交易日）
@@ -246,7 +246,7 @@ def main():
                  new, count=1, flags=re.M)
     if new != html:
         SITE.write_text(new, encoding="utf-8")
-        log("已寫回 site/index.html")
+        log("已寫回 index.html")
     else:
         log("沒有新資料")
     if len(failed) == len(jobs):
