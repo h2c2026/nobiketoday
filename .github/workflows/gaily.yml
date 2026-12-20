@@ -26,13 +26,17 @@ jobs:
         run: |
           pip install --quiet anthropic pydantic
           python update_news.py
-      - name: 有新資料就存檔（Netlify 會自動發布）
+            - name: 有新資料就存檔（Netlify 會自動發布）
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet; then
             echo "沒有變動"
           else
-            git config user.name "nobiketoday-bot"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            OWNER="${{ github.repository_owner }}"
+            ID=$(gh api "users/$OWNER" --jq .id)
+            git config user.name "$OWNER"
+            git config user.email "${ID}+${OWNER}@users.noreply.github.com"
             git add index.html
             git commit -m "每日行情與新聞更新 $(TZ=Asia/Taipei date +%F)"
             git push
