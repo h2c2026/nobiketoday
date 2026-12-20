@@ -2,8 +2,8 @@ name: 每日更新行情與新聞
 
 on:
   schedule:
-    - cron: "0 22 * * *"   # 台北時間每天清晨 6:00
-  workflow_dispatch: {}     # 也可以在 GitHub 上手動按「Run workflow」
+    - cron: "0 22 * * *"
+  workflow_dispatch: {}
 
 permissions:
   contents: write
@@ -26,7 +26,7 @@ jobs:
         run: |
           pip install --quiet anthropic pydantic
           python update_news.py
-            - name: 有新資料就存檔（Netlify 會自動發布）
+      - name: 有新資料就存檔（Netlify 會自動發布）
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
