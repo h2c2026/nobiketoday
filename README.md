@@ -4,6 +4,7 @@ nobiketoday.qbicle.com.tw 的網站檔案與每日自動更新程式。
 
 - `site/`：網站本體，Netlify 直接發布這個資料夾。
 - `scripts/update_data.py`：抓最新行情，改寫 `site/index.html` 裡的資料。
+- `scripts/update_news.py`：抓產業新聞 RSS，交給 Claude Haiku 5.5 挑選並寫繁體中文摘要（需要 GitHub Secret `ANTHROPIC_API_KEY`）。
 - `.github/workflows/daily.yml`：每天台北時間清晨 6:00 自動執行上面的程式。
 
 ## 資料來源
